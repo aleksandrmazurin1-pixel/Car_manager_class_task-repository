@@ -66,21 +66,18 @@ const fleet = []; // хранит все машины
 
 // 3. ФУНКЦИИ ДЛЯ DOM:
 addVehicle(event)
-
 Читает три значения из формы — название, тип, топливо.
 По типу создаёт либо new Vehicle либо new Truck и пушит в fleet.
 Потом вызывает renderFleet и очищает поля формы.
 
 
 renderFleet()
-
 Находит ul в HTML. Очищает его через innerHTML = ''.
 Проходит по массиву fleet циклом — для каждого элемента вызывает renderCard
 и добавляет результат в ul. В конце вызывает updateStats.
 
 
 renderCard(vehicle, index)
-
 Принимает объект машины и его индекс в массиве.
 Создаёт li элемент. Внутри строит разметку:
 название, тип, полоску топлива, цифру топлива, три кнопки.
@@ -89,34 +86,29 @@ renderCard(vehicle, index)
 
 
 removeVehicle(index)
-
 Удаляет из fleet элемент по индексу через splice.
 Вызывает renderFleet.
 
 
 driveVehicle(index)
-
 Берёт объект из fleet по индексу.
 Вызывает у него метод drive().
 Вызывает renderFleet.
 
 
 refuelVehicle(index)
-
 Берёт объект из fleet по индексу.
 Вызывает у него метод refuel().
 Вызывает renderFleet.
 
 
 updateStats()
-
 Считает длину fleet — это всего машин.
 Фильтрует fleet по типу — считает легковых и грузовиков.
 Находит три элемента в HTML и вставляет в них числа.
 
 
 getFuelColor(fuel)
-
 Принимает число.
 Возвращает строку с цветом:
 

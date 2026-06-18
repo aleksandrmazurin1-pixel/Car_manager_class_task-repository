@@ -74,59 +74,32 @@ function addVehicle(event) {
     fleet.push(new Truck(inputCarName.value, inputGas.value));
   }
 
-  createItem ()
+  renderFleet();
 }
-
-  function createItem () {
-    const listItem = document.querySelector('ul')
-    const autoItem = document.createElement('li');
-    autoItem.prepend('listItem');
-    autoItem.classList.add('autopark__item');
-
-}
-
 
 function removeVehicle(index) {
-  const fleet = fleet.filter(name => name[index] !== fleet[index]);
+  fleet = fleet.filter((index, i) => i !== index);
   return fleet;
 }
 
 function driveVehicle (index) {
-  const objFleet = fleet.find(name => name[index] === fleet[index]);
-  objFleet.drive();
+  fleet[index].drive();
 
 }
 
 function refuelVehicle (index) {
-  const objFleet = fleet.find(name => name[index] === fleet[index]);
-  objFleet.refuel();
+  fleet[index].refuel();
 }
 
 
-/*
 function renderFleet () {
+  itemList = document.getElementById('item-list');
+  itemList.innerHtml = " ";
+
+  fleet.forEach(item => renderCart(item));
+
+  list.prepend(...)
 
 }
-
-function renderCard () {
-
-}
-
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
